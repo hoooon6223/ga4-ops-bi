@@ -1,0 +1,17 @@
+dim,val,w,days,sessions,order_sessions
+기기,desktop,cur,7,14254,72
+기기,desktop,prev,7,12070,76
+기기,mobile,cur,7,9529,55
+기기,mobile,prev,7,8268,66
+기기,tablet,cur,7,552,5
+기기,tablet,prev,7,483,6
+유입 매체,(none),cur,7,5721,27
+유입 매체,(none),prev,7,4859,32
+유입 매체,cpc,cur,7,1103,6
+유입 매체,cpc,prev,7,985,4
+유입 매체,organic,cur,7,8687,38
+유입 매체,organic,prev,7,7375,44
+유입 매체,referral,cur,7,3989,28
+유입 매체,referral,prev,7,3490,27
+유입 매체,기타,cur,7,4835,33
+유입 매체,기타,prev,7,4112,41
