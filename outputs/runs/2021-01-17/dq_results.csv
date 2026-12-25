@@ -1,0 +1,15 @@
+dq_date,check_id,check_name,value,threshold,status,detail
+2021-01-17,DQ01_arrival,데이터 도착,27064.0,> 0,PASS,events=27064
+2021-01-17,DQ02_session_spike,세션 급변 (같은 요일 대비),-0.0046589018302828356,|change| <= 0.50,PASS,sessions=2991
+2021-01-17,DQ03_null_revenue,매출 누락률,0.14285714285714285,"WARN > 0.12, FAIL > 0.30",WARN,null_revenue_orders=2 / orders=14
+2021-01-17,DQ04_dup_orders,주문 중복률,0.0,<= 0.20,PASS,"purchase_events=14, orders=14"
+2021-01-17,DQ05_missing_tid,거래번호 누락률,0.14285714285714285,<= 0.20,PASS,orders_without_tid=2
+2021-01-17,DQ06_item_reconcile,주문 매출 vs 상품 매출 불일치 비중,0.25,<= 0.30,PASS,mismatch=3 / orders_with_revenue=12
+2021-01-17,DQ07_order_revenue_gap,주문-매출 괴리 (rolling 7d),0.38512058570198104,FAIL if |orders wow| <= 0.20 and revenue wow <= -0.50,PASS,"orders_r7_wow=0.485, revenue_r7_wow=0.385"
+2021-01-17,DQ08_funnel_tracking,장바구니 수집 정합성 (장바구니 >= 체크아웃),2.5714285714285716,>= 1.0,PASS,"add_to_cart_sessions=90, checkout_sessions=35"
+2021-01-17,R1_events_to_orders,주문 수 <= purchase 이벤트 수,14.0,<= 14,PASS,"orders=14, purchase_events=14"
+2021-01-17,R2_order_session_rollup,주문 = 세션 합산 (건수·매출),0.0,diff = 0,PASS,"orders=14 vs 14, revenue=481.00 vs 481.00"
+2021-01-17,R3_order_sessions,주문 세션 수 <= 원본 purchase 세션 수,14.0,<= 14,PASS,"order_sessions=14, raw_purchase_sessions=14"
+2021-01-17,R4_tid_split,주문 수 = 거래번호 있는 주문 + 없는 주문,0.0,diff = 0,PASS,"orders=14, with_tid=12, without_tid=2"
+2021-01-17,R5_dedup_revenue,중복 제거 매출 <= 원본 매출,481.0,<= 481.00,PASS,"revenue=481.00, raw_revenue=481.00"
+2021-01-17,R6_revenue_decomposition,"매출 분해 = 매출 (최근 7일, 5개 항의 곱)",-1.1102230246251565E-16,|diff| < 0.001,PASS,"product=12865.00, revenue_r7=12865.00"
